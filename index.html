@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -739,6 +740,207 @@ footer p {
 
     .dish-photo:hover img {
         transform: none;
+    }
+
+}
+
+
+/* =========================================
+   17. TYPOGRAPHY ENHANCEMENTS
+========================================= */
+
+/* Main headings */
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
+.section-head h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.menu-category-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.menu-category-heading .japanese-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Dish titles */
+
+.dish-info h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Descriptions */
+
+.hero p {
+    font-size: 15px;
+}
+
+.section-head p {
+    font-size: 14px;
+}
+
+.menu-category-heading p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.dish-info p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Prices */
+
+.price {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.simple-item {
+    font-size: 16px;
+}
+
+.simple-item-price {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Navigation */
+
+.navlinks button {
+    font-size: 12px;
+}
+
+.category-nav button {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   18. CONSISTENT MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 760px) {
+
+    /* ONE DISH PER ROW ON ALL PHONES */
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Category headings */
+
+    .section-head h2 {
+        font-size: 34px;
+    }
+
+    .menu-category-heading h2 {
+        font-size: 30px;
+    }
+
+    .menu-category-heading .japanese-title {
+        font-size: 17px;
+    }
+
+    /* Dish titles */
+
+    .dish-info {
+        padding: 17px;
+    }
+
+    .dish-info h3 {
+        font-size: 21px;
+        margin-bottom: 9px;
+    }
+
+    /* Dish descriptions */
+
+    .dish-info p {
+        font-size: 14px;
+        line-height: 1.8;
+        min-height: auto;
+    }
+
+    /* Prices */
+
+    .dish-bottom {
+        font-size: 14px;
+        margin-top: 14px;
+    }
+
+    .price {
+        font-size: 15px;
+    }
+
+    /* Category navigation */
+
+    .category-nav button {
+        font-size: 12px;
+        padding: 12px 14px;
+    }
+
+    /* Category descriptions */
+
+    .menu-category-heading p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    /* Simple menu lists */
+
+    .simple-item {
+        font-size: 15px;
+        padding: 20px 4px;
+    }
+
+    .simple-item-price {
+        font-size: 14px;
+    }
+
+    /* Hero */
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .cta {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   19. SMALL SCREEN ADJUSTMENTS
+========================================= */
+
+@media (max-width: 390px) {
+
+    .dish-info h3 {
+        font-size: 19px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
     }
 
 }
