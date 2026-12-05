@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151513">
+
+<title>Shogun Ryouri — Japanese Cuisine</title>
+
+<link rel="icon" type="image/png" href="ImgShogun/favicon.webp">
+
+<style>
+
+/* =========================================
+   1. THEME & GLOBAL STYLES
+========================================= */
+
+:root {
+    --bg: #11110f;
+    --panel: #1b1a17;
+    --panel2: #22201b;
+    --gold: #c8a96b;
+    --gold2: #e1c88f;
+    --cream: #f4eddf;
+    --muted: #b7ad9c;
+    --line: #423a2d;
+    --red: #8e332d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "Avenir Next", Avenir, Georgia, serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.shell {
+    max-width: 1160px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+
+/* =========================================
+   2. HEADER & NAVIGATION
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #11110fee;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-weight: 700;
+    letter-spacing: .19em;
+    font-size: 13px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.brand small {
+    display: block;
+    font: 9px/1.7 Arial, sans-serif;
+    letter-spacing: .28em;
+    color: var(--gold);
+    margin-top: 3px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 10px;
+}
+
+.navlinks button,
+.mobile-menu {
+    border: 0;
+    background: transparent;
+    color: var(--cream);
+    padding: 11px 14px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.navlinks button:hover {
+    color: var(--gold2);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero {
+    padding: 38px 0 32px;
+}
+
+.hero-card {
+    min-height: 490px;
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.hero-copy {
+    padding: clamp(32px, 6vw, 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.eyebrow {
+    font: 10px Arial, sans-serif;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.03;
+    font-weight: 400;
+    letter-spacing: .02em;
+    margin: 22px 0 16px;
+}
+
+.hero p {
+    max-width: 390px;
+    color: var(--muted);
+    font: 14px/1.9 Arial, sans-serif;
+    margin: 0 0 30px;
+}
+
+.cta {
+    background: transparent;
+    color: var(--gold2);
+    border: 1px solid var(--gold);
+    padding: 15px 23px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.cta:hover {
+    background: var(--gold);
+    color: #171510;
+}
+
+.hero-art {
+    position: relative;
+    min-height: 390px;
+    background: linear-gradient(135deg, #28241c, #11110f);
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   4. SECTION HEADINGS
+========================================= */
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin: 34px 0 22px;
+}
+
+.section-head h2 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: .05em;
+    margin: 0;
+}
+
+.section-head p {
+    color: var(--muted);
+    font: 12px Arial, sans-serif;
+    margin: 8px 0 0;
+}
+
+.section-kicker {
+    font: 9px Arial, sans-serif;
+    letter-spacing: .3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+
+/* =========================================
+   5. SINGLE-PAGE MENU LAYOUT
+========================================= */
+
+.full-menu {
+    padding: 20px 0 75px;
+}
+
+.menu-layout {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+
+/* =========================================
+   6. CATEGORY SIDEBAR
+========================================= */
+
+.category-sidebar {
+    position: sticky;
+    top: 95px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 17px 12px;
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--panel);
+}
+
+.sidebar-heading {
+    color: var(--gold);
+    font: 9px Arial, sans-serif;
+    letter-spacing: .2em;
+    padding: 4px 10px 15px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 9px;
+}
+
+.category-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.category-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 11px 10px;
+    font: 11px Arial, sans-serif;
+    transition: .2s;
+}
+
+.category-nav button:hover {
+    color: var(--gold2);
+    background: #ffffff08;
+}
+
+.category-nav button.active {
+    color: var(--gold2);
+    border-left-color: var(--gold);
+    background: #c8a96b12;
+}
+
+.category-nav .nav-group {
+    color: var(--gold);
+    font: 8px Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 15px 10px 5px;
+}
+
+
+/* =========================================
+   7. MENU CATEGORY SECTIONS
+========================================= */
+
+.menu-sections {
+    min-width: 0;
+}
+
+.menu-category-section {
+    padding: 0 0 45px;
+    margin-bottom: 38px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 105px;
+}
+
+.menu-category-heading {
+    margin-bottom: 22px;
+}
+
+.menu-category-heading .section-kicker {
+    margin-bottom: 8px;
+}
+
+.menu-category-heading h2 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 400;
+    letter-spacing: .04em;
+}
+
+.menu-category-heading .japanese-title {
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: .13em;
+    margin-top: 7px;
+}
+
+.menu-category-heading p {
+    color: var(--muted);
+    font: 12px/1.8 Arial, sans-serif;
+    max-width: 650px;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   8. DISH GRID & DISH CARDS
+========================================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dish {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    min-width: 0;
+}
+
+.dish-photo {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #383024, #1c1a16);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.dish-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    transition: transform .65s cubic-bezier(.2, .7, .2, 1),
+                filter .65s ease;
+}
+
+.dish-photo:hover img {
+    transform: scale(1.075);
+    filter: brightness(1.06);
+}
+
+/* SUKIYAKI IMAGE */
+
+.dish-photo.sukiyaki-photo {
+    aspect-ratio: 4.1 / 4.5;
+}
+
+.dish-photo.sukiyaki-photo img {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* IMAGE PLACEHOLDERS */
+
+.dish-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px;
+    text-align: center;
+    color: var(--gold2);
+    background: linear-gradient(145deg, #383024, #1c1a16);
+    font: 10px/1.5 Arial, sans-serif;
+    letter-spacing: .13em;
+}
+
+.placeholder-mark {
+    font: 28px Georgia, serif;
+    color: #c8a96b88;
+}
+
+.dish-photo-placeholder small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .04em;
+}
+
+
+/* =========================================
+   9. DISH INFORMATION & PRICES
+========================================= */
+
+.dish-info {
+    padding: 17px;
+}
+
+.dish-info h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.dish-info p {
+    margin: 0;
+    color: var(--muted);
+    font: 12px/1.7 Arial, sans-serif;
+    min-height: 40px;
+}
+
+.dish-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font: 12px Arial, sans-serif;
+}
+
+.price {
+    color: var(--gold2);
+    letter-spacing: .05em;
+}
+
+
+/* =========================================
+   10. SIMPLE LISTS
+========================================= */
+
+.simple-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    max-width: 100%;
+}
+
+.simple-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--line);
+    font: 14px Arial, sans-serif;
+}
+
+.simple-item-name {
+    color: var(--cream);
+}
+
+.simple-item-price {
+    color: var(--gold2);
+    white-space: nowrap;
+    font-size: 13px;
+    letter-spacing: .04em;
+}
+
+
+/* =========================================
+   11. EMPTY MENU STATE
+========================================= */
+
+.empty {
+    border: 1px dashed #66583e;
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--panel);
+    font: 12px/1.8 Arial, sans-serif;
+    grid-column: 1 / -1;
+}
+
+.empty strong {
+    display: block;
+    color: var(--gold2);
+    font: 20px Georgia, serif;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+footer {
+    border-top: 1px solid var(--line);
+    color: var(--cream);
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer strong {
+    font-size: 12px;
+    letter-spacing: .22em;
+    font-weight: 400;
+}
+
+footer p {
+    margin: 9px;
+    color: var(--muted);
+    font: 10px Arial, sans-serif;
+    letter-spacing: .06em;
+}
+
+
+/* =========================================
+   13. TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .menu-layout {
+        grid-template-columns: 175px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================
+   14. MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .shell {
+        padding: 0 16px;
+    }
+
+    .nav {
+        height: 66px;
+    }
+
+    .navlinks {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .hero {
+        padding: 20px 0;
+    }
+
+    .hero-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+        padding: 38px 27px 32px;
+    }
+
+    .hero-art {
+        min-height: 250px;
+    }
+
+    .menu-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* MOBILE STICKY CATEGORY BAR */
+
+    .category-sidebar {
+        position: sticky;
+        top: 66px;
+        z-index: 15;
+        width: calc(100% + 32px);
+        margin-left: -16px;
+        max-height: none;
+        padding: 9px 16px;
+        border-left: 0;
+        border-right: 0;
+        background: #171613f5;
+        backdrop-filter: blur(14px);
+        overflow: hidden;
+    }
+
+    .sidebar-heading {
+        display: none;
+    }
+
+    .category-nav {
+        flex-direction: row;
+        gap: 7px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+    }
+
+    .category-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-nav button {
+        width: auto;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .category-nav button.active {
+        border-left: 0;
+        border-bottom-color: var(--gold);
+    }
+
+    .category-nav .nav-group {
+        display: none;
+    }
+
+    .menu-sections {
+        width: 100%;
+    }
+
+    .menu-category-section {
+        scroll-margin-top: 135px;
+        padding-bottom: 32px;
+        margin-bottom: 30px;
+    }
+
+    .menu-category-heading h2 {
+        font-size: 26px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .dish-info {
+        padding: 12px;
+    }
+
+    .dish-info h3 {
+        font-size: 15px;
+    }
+
+    .dish-info p {
+        font-size: 11px;
+    }
+
+    .dish-bottom {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   15. SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   16. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .dish-photo img,
+    .category-nav button {
+        transition: none;
+    }
+
+    .dish-photo:hover img {
+        transform: none;
+    }
+
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/gh/gyanprabhat7/LazyLoad.JS/lazyImage.js"></script>
+
+</head>
+
+<body>
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+    <div class="shell nav">
+
+        <div class="brand">
+            <img
+                src="ImgShogun/logo.webp"
+                alt="Shogun Ryouri Logo"
+                class="brand-logo"
+            >
+
+            <div>
+                SHOGUN RYOURI
+                <small>JAPANESE CUISINE</small>
+            </div>
+        </div>
+
+        <nav class="navlinks">
+            <button onclick="showHome()">Home</button>
+            <button onclick="scrollToMenu()">The Menu</button>
+        </nav>
+
+        <button class="mobile-menu" onclick="showHome()">
+            ⌂ &nbsp; HOME
+        </button>
+
+    </div>
+</header>
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<main class="shell">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-card">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    The art of Japanese dining
+                </span>
+
+                <h1>
+                    Tradition.<br>
+                    Craft.<br>
+                    Flavour.
+                </h1>
+
+                <p>
+                    Discover our unique menu — thoughtfully prepared
+                    Japanese dishes, signature creations and delicate desserts.
+                </p>
+
+                <button class="cta" onclick="scrollToMenu()">
+                    Discover the menu &nbsp; →
+                </button>
+
+            </div>
+
+            <div class="hero-art">
+
+                <img
+                    src="ImgShogun/home.webp"
+                    alt="A selection of Shogun Ryouri dishes"
+                    class="hero-image"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENU -->
+
+    <section id="categories" class="full-menu">
+
+        <div class="section-head">
+
+            <div>
+                <div class="section-kicker">
+                    Explore our vast selection
+                </div>
+
+                <h2>The Menu</h2>
+
+                <p>
+                    Discover our selection of Japanese cuisine.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="menu-layout">
+
+            <!-- CATEGORY SIDEBAR -->
+
+            <aside class="category-sidebar">
+
+                <div class="sidebar-heading">
+                    MENU CATEGORIES
+                </div>
+
+                <nav id="categoryNav" class="category-nav"></nav>
+
+            </aside>
+
+
+            <!-- MENU SECTIONS -->
+
+            <div id="menuSections" class="menu-sections"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="shell">
+
+        <strong>
+            SHOGUN RYOURI &nbsp; · &nbsp; 将軍料理
+        </strong>
+
+        <p>
+            Thank you for dining with us. またお越しください。
+        </p>
+
+        <p>
+            Whatsapp: +62 821-7768-055. Instagram: @shogunryouri
+        </p>
+
+        <p>
+            All prices are in Indonesian Rupiah (IDR).
+        </p>
+
+        <p>
+            Property of Shogun Ryouri. Please do not distribute elsewhere.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =========================================
+   1. CATEGORY DATA
+========================================= */
+
+const categories = [
+
+    {
+        id: 'zensai',
+        name: 'Zensai',
+        japanese: '前菜',
+        description: 'Appetizers — small dishes served at the beginning of a Japanese meal.',
+        group: 'Shogun Starters'
+    },
+
+    {
+        id: 'nigiri',
+        name: 'Nigiri & Sashimi',
+        japanese: '握り・刺身',
+        description: 'Hand-pressed sushi paired with carefully sliced fresh fish.',
+        group: 'Shogun Starters'
+    },
+
+    {
+        id: 'donburi',
+        name: 'Donburi',
+        japanese: '丼物',
+        description: 'Japanese rice bowls served with savoury toppings.',
+        group: 'Shogun Classics'
+    },
+
+    {
+        id: 'toriniku',
+        name: 'Toriniku',
+        japanese: '鶏肉料理',
+        description: 'Japanese-style chicken dishes, prepared with flavourful seasonings.',
+        group: 'Shogun Classics'
+    },
+
+    {
+        id: 'noodles',
+        name: 'Noodles',
+        japanese: '麺類',
+        description: 'Japanese noodle dishes served in comforting broths or savoury sauces.',
+        group: 'Shogun Classics'
+    },
+
+    {
+        id: 'ishiyaki',
+        name: 'Suteki Ishi-Yaki',
+        japanese: 'ステーキ石焼',
+        description: 'Signature steak dishes served on a sizzling hot stone.',
+        group: 'Shogun Signatures'
+    },
+
+    {
+        id: 'rolls',
+        name: 'Sushi Roll',
+        japanese: '巻き寿司',
+        description: 'Rolled sushi combining seasoned rice, nori and selected fillings.',
+        group: 'Shogun Signatures'
+    },
+
+    {
+        id: 'sukiyaki',
+        name: 'Sukiyaki',
+        japanese: 'すき焼き',
+        description: 'A classic Japanese hot pot with thinly sliced ingredients simmered in a sweet-savoury broth.',
+        group: 'Shogun Signatures'
+    },
+
+    {
+        id: 'drinks',
+        name: 'Drinks',
+        japanese: 'お飲み物',
+        description: 'A selection of hot and chilled refreshments to accompany your meal.',
+        group: 'Shogun Refreshments'
+    },
+
+    {
+        id: 'clements',
+        name: "Clement's Ice Cream",
+        japanese: 'アイスクリーム',
+        description: 'A selection of ice cream from Clement’s, presented in classic and premium flavour groups.',
+        group: 'Shogun Desserts'
+    },
+
+    {
+        id: 'mochi',
+        name: 'Mochi Ice Cream',
+        japanese: 'もちアイス',
+        description: 'A separate collection of soft, bite-sized mochi ice cream flavours.',
+        group: 'Shogun Desserts'
+    }
+
+];
+
+
+/* =========================================
+   2. MENU ITEMS
+========================================= */
+
+const menuItems = {
+
+    zensai: [
+
+        {
+            name: 'Salmon Carpaccio',
+            description: 'Thinly sliced salmon finished with a delicate citrus dressing and fresh herbs.',
+            price: 95000,
+            image: 'ImgShogun/salmoncarpaccio.webp'
+        },
+
+        {
+            name: 'Yum Tuna Carpaccio',
+            description: 'Delicate slices of tuna with a bright, savoury dressing and light aromatic garnish.',
+            price: 95000,
+            image: 'ImgShogun/tunacarpaccio.webp'
+        },
+
+        {
+            name: 'Salmon Sampler',
+            description: 'A selection of salmon cuts prepared to highlight their natural flavour and texture.',
+            price: 110000,
+            image: 'ImgShogun/salmonsampler.webp'
+        },
+
+        {
+            name: 'Tuna Sampler',
+            description: 'A selection of tuna cuts, served simply to showcase their clean, delicate taste.',
+            price: 95000,
+            image: 'ImgShogun/tunasampler.webp'
+        },
+
+        {
+            name: 'Aburi Salmon Kani',
+            description: 'Lightly seared salmon paired with sweet crab and a touch of Japanese-style seasoning.',
+            price: 90000,
+            image: 'ImgShogun/aburisalmonkani.webp'
+        },
+
+        {
+            name: 'Beef Kushiyaki',
+            description: 'Grilled beef skewers brushed with a savoury-sweet glaze.',
+            price: 125000,
+            image: 'ImgShogun/beefkushiyaki.webp'
+        },
+
+        {
+            name: 'Edamame',
+            description: 'Lightly salted young soybeans',
+            price: 35000,
+            image: 'ImgShogun/edamame.webp'
+        },
+
+        {
+            name: 'Chawanmushi',
+            description: 'Silky Japanese steamed egg custard with a delicate savoury broth.',
+            price: 30000,
+            image: 'ImgShogun/chawanmushi.webp'
+        },
+
+        {
+            name: 'Miso Soup',
+            description: 'A comforting miso broth with tofu, seaweed and delicate spring onion.',
+            price: 20000,
+            image: 'ImgShogun/miso.webp'
+        },
+
+        {
+            name: 'Chuka Idako',
+            description: 'Seasoned baby octopus with a gently sweet and savoury Japanese marinade.',
+            price: 55000,
+            image: 'ImgShogun/chukaidako.webp'
+        },
+
+        {
+            name: 'Chuka Wakame',
+            description: 'Tender seaweed tossed in a light, tangy sesame dressing.',
+            price: 35000,
+            image: 'ImgShogun/chukawakame.webp'
+        },
+
+        {
+            name: 'Salmon Avocado Salad',
+            description: 'Fresh salmon and creamy avocado served with crisp greens and a refreshing dressing.',
+            price: 95000,
+            image: 'ImgShogun/salmonavocadosalad.webp'
+        },
+
+        {
+            name: 'Chuka Wakame Salad',
+            description: 'A refreshing seaweed salad with crisp vegetables and a delicate sesame finish.',
+            price: 65000,
+            image: 'ImgShogun/wakamesalad.webp'
+        },
+
+        {
+            name: 'Kani Corn Salad',
+            description: 'Sweet corn and crab sticks combined in a creamy Japanese-style salad.',
+            price: 65000,
+            image: 'ImgShogun/cornsalad.webp'
+        },
+
+        {
+            name: 'Gyu Enoki Roll',
+            description: 'Tender beef wrapped around enoki mushrooms, grilled for a rich, savoury bite.',
+            price: 85000,
+            image: 'ImgShogun/gyuenokiroll.webp'
+        }
+
+    ],
+
+
+    nigiri: [
+
+        {
+            name: 'Salmon Sashimi',
+            description: 'Fresh salmon slice',
+            priceDisplay: 'Rp 20.000 / pcs',
+            image: 'ImgShogun/salmon.webp'
+        },
+
+        {
+            name: 'Salmon Nigiri',
+            description: 'Fresh salmon draped over a hand-pressed portion of seasoned sushi rice.',
+            priceDisplay: 'Rp 20.000 / pcs',
+            image: 'ImgShogun/salmonnigiri.webp'
+        },
+
+        {
+            name: 'Salmon Belly',
+            description: 'A rich, tender cut of salmon belly.',
+            priceDisplay: 'Rp 35.000 / pcs',
+            image: 'ImgShogun/salmonbelly.webp'
+        },
+
+        {
+            name: 'Salmon Belly Nigiri',
+            description: 'A rich, tender cut of salmon belly served over seasoned sushi rice.',
+            priceDisplay: 'Rp 35.000 / pcs',
+            image: 'ImgShogun/salmonbellynigiri.webp'
+        },
+
+        {
+            name: 'Akami Sashimi',
+            description: 'Lean red tuna',
+            priceDisplay: 'Rp 20.000 / pcs',
+            image: 'ImgShogun/akami.webp'
+        },
+
+        {
+            name: 'Akami Nigiri',
+            description: 'Lean red tuna served simply over hand-pressed sushi rice.',
+            priceDisplay: 'Rp 20.000 / pcs',
+            image: 'ImgShogun/akaminigiri.webp'
+        },
+
+        {
+            name: 'Otoro Sashimi',
+            description: 'A prized, richly marbled tuna belly cut ',
+            priceDisplay: 'Rp 35.000 / pcs',
+            image: 'ImgShogun/otoro.webp'
+        },
+
+        {
+            name: 'Otoro Nigiri',
+            description: 'A prized, richly marbled tuna belly cut served over seasoned sushi rice.',
+            priceDisplay: 'Rp 35.000 / pcs',
+            image: 'ImgShogun/otoronigiri.webp'
+        },
+
+        {
+            name: 'Unagi',
+            description: 'Grilled eel glazed with a sweet-savoury sauce',
+            priceDisplay: 'Rp 35.000 / pcs',
+            image: 'ImgShogun/unagi.webp'
+        },
+
+        {
+            name: 'Unagi Nigiri',
+            description: 'Grilled eel glazed with a sweet-savoury sauce and paired with sushi rice.',
+            priceDisplay: 'Rp 35.000 / pcs',
+            image: 'ImgShogun/unaginigiri.webp'
+        },
+
+        {
+            name: 'Tamago',
+            description: 'Japanese sweet omelette',
+            priceDisplay: 'Rp 15.000 / pcs',
+            image: 'ImgShogun/tamago.webp'
+        },
+
+        {
+            name: 'Tamago Sushi',
+            description: 'Japanese sweet omelette served over a small bed of seasoned sushi rice.',
+            priceDisplay: 'Rp 15.000 / pcs',
+            image: 'ImgShogun/tamagonigiri.webp'
+        }
+
+    ],
+
+
+    donburi: [
+
+        {
+            name: 'Truffle Roast Beef',
+            description: 'Savoury roast beef over steamed rice with a fragrant truffle accent.',
+            price: 145000,
+            image: 'ImgShogun/truffleroastbeef.webp'
+        },
+
+        {
+            name: 'Crunchy Negitoro',
+            description: 'A satisfying rice bowl combining minced tuna, spring onion and a crisp texture.',
+            price: 145000,
+            image: 'ImgShogun/unavailable.webp'
+        },
+
+        {
+            name: 'Tuna Chirashi',
+            description: 'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',
+            price: 140000,
+            image: 'ImgShogun/tunachirashi.webp'
+        },
+
+        {
+            name: 'Salmon Chirashi',
+            description: 'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',
+            price: 140000,
+            image: 'ImgShogun/salmonchirashi.webp'
+        },
+
+        {
+            name: 'Beef Teriyaki',
+            description: 'Tender beef glazed in a classic sweet-savoury teriyaki sauce over rice.',
+            price: 110000,
+            image: 'ImgShogun/beefteriyaki.webp'
+        },
+
+        {
+            name: 'Salmon Teriyaki',
+            description: 'Salmon finished with a glossy teriyaki glaze and served over steamed rice.',
+            price: 135000,
+            image: 'ImgShogun/salmonteriyaki.webp'
+        },
+
+        {
+            name: 'Niku Kamo',
+            description: 'A hearty Japanese rice bowl with savoury meat and a gently seasoned sauce.',
+            price: 90000,
+            image: 'ImgShogun/nikukamo.webp'
+        },
+
+        {
+            name: 'Gyutandon',
+            description: 'Grilled beef tongue served over rice with a savoury Japanese-style seasoning.',
+            price: 85000,
+            image: 'ImgShogun/gyutandon.webp'
+        },
+
+        {
+            name: 'Garlic Fried Rice',
+            description: 'Fragrant fried rice tossed with garlic for a simple, savoury side.',
+            price: 45000,
+            image: 'ImgShogun/garlicfriedrice.webp'
+        },
+
+        {
+            name: 'Unagi-Tamago Don',
+            description: 'top 10',
+            price: 245000,
+            image: 'ImgShogun/unagitamagodon.webp'
+        }
+
+    ],
+
+
+    toriniku: [
+
+        {
+            name: 'Chicken Karaage',
+            description: 'Japanese-style fried chicken with a crisp coating and juicy centre.',
+            price: 65000,
+            image: 'ImgShogun/chickenkaraage.webp'
+        },
+
+        {
+            name: 'Chicken Nanban',
+            description: 'Crispy chicken coated in a tangy-sweet sauce and finished with creamy dressing.',
+            price: 75000,
+            image: 'ImgShogun/nanban.webp'
+        },
+
+        {
+            name: 'Honey Soy Chicken',
+            description: 'Tender chicken coated in a balanced honey and soy glaze.',
+            price: 85000,
+            image: 'ImgShogun/honeysoy.webp'
+        },
+
+        {
+            name: 'Honetsuki Dori',
+            description: 'Roasted chicken leg seasoned Japanese-style for a savoury, satisfying finish.',
+            price: 75000,
+            image: 'ImgShogun/honetsukidori.webp'
+        }
+
+    ],
+
+
+    noodles: [
+
+        {
+            name: 'Chicken Ramen',
+            description: 'Japanese noodles in a comforting chicken broth with classic ramen toppings.',
+            price: 95000,
+            image: 'ImgShogun/chickenramen.webp'
+        },
+
+        {
+            name: 'Creamy Truffle Udon',
+            description: 'Thick, chewy udon noodles coated in a creamy sauce with aromatic truffle.',
+            price: 110000,
+            image: 'ImgShogun/truffleudon.webp'
+        },
+
+        {
+            name: 'Smoked Duck Ramen',
+            description: 'Ramen noodles served with smoky duck and a deeply savoury broth.',
+            price: 110000,
+            image: 'ImgShogun/smokedduckramen.webp'
+        },
+
+        {
+            name: 'Tsurami Beef Ramen',
+            description: 'A warming bowl of ramen with tender beef and a rich savoury broth.',
+            price: 125000,
+            image: 'ImgShogun/beeframen.webp'
+        },
+
+        {
+            name: 'Yaki Soba',
+            description: 'Japanese stir-fried noodles tossed with vegetables and a savoury sauce.',
+            price: 90000,
+            image: 'ImgShogun/yakisoba.webp'
+        }
+
+    ],
+
+
+    ishiyaki: [
+
+        {
+            name: 'Shogun Karubi',
+            description: 'Grilled beef short rib served sizzling for a rich, smoky flavour.',
+            price: 295000,
+            image: 'ImgShogun/shogunkarubi.webp'
+        },
+
+        {
+            name: 'Curry Butter Entrecote & Frites',
+            description: 'Grilled entrecôte finished with curry butter and served with golden fries.',
+            price: 325000,
+            image: 'ImgShogun/currysteak.webp'
+        },
+
+        {
+            name: 'Black Angus Misujii',
+            description: 'A prized Black Angus cut, prepared simply to let its rich beef flavour shine.',
+            priceDisplay: 'Rp 175.000 / 100 g',
+            image: 'ImgShogun/misuji.webp'
+        },
+
+        {
+            name: 'Black Angus Zabuton',
+            description: 'A tender, well-marbled Black Angus cut grilled to bring out its natural richness.',
+            priceDisplay: 'Rp 175.000 / 100 g',
+            image: 'ImgShogun/zabuton.webp'
+        },
+
+        {
+            name: 'Thick Negi Gyutan',
+            description: 'Thick-cut beef tongue grilled and complemented by fragrant spring onion.',
+            price: 150000,
+            image: 'ImgShogun/negigyutan.webp'
+        }
+
+    ],
+
+
+    rolls: [
+
+        {
+            name: 'Salmon Mentai',
+            description: 'Salmon sushi roll finished with a creamy, lightly torched mentai topping.',
+            priceDisplay: 'Rp 90.000 / 4 pcs   ·   Rp 175.000 / 8 pcs',
+            image: 'ImgShogun/salmonmentai.webp'
+        },
+
+        {
+            name: 'Aburi Salmon Unagi',
+            description: 'A flavourful roll combining lightly seared salmon and glazed eel.',
+            priceDisplay: 'Rp 90.000 / 4 pcs   ·   Rp 175.000 / 8 pcs',
+            image: 'ImgShogun/aburisalmonunagi.webp'
+        },
+
+        {
+            name: 'Shogun Thick Belly',
+            description: 'A signature-style roll featuring rich salmon belly and seasoned sushi rice.',
+            priceDisplay: 'Rp 125.000 / 4 pcs   ·   Rp 245.000 / 8 pcs',
+            image: 'ImgShogun/shogunthickbelly.webp'
+        },
+
+        {
+            name: 'Dragon Rolls',
+            description: 'A generously topped sushi roll with a satisfying mix of textures and flavours.',
+            priceDisplay: 'Rp 85.000 / 4 pcs   ·   Rp 165.000 / 8 pcs',
+            image: 'ImgShogun/dragonroll.webp'
+        },
+
+        {
+            name: 'Volcano Rolls',
+            description: 'A bold sushi roll finished with a creamy, savoury topping.',
+            priceDisplay: 'Rp 85.000 / 4 pcs   ·   Rp 165.000 / 8 pcs',
+            image: 'ImgShogun/volcanoroll.webp'
+        },
+
+        {
+            name: 'Salmon Truffle',
+            description: 'Salmon sushi roll finished with an aromatic truffle accent.',
+            priceDisplay: 'Rp 85.000 / 4 pcs   ·   Rp 150.000 / 8 pcs',
+            image: 'ImgShogun/salmontruffle.webp'
+        },
+
+        {
+            name: 'Crunchy Unagi',
+            description: 'A crisp-textured sushi roll paired with sweet-savoury grilled eel.',
+            priceDisplay: 'Rp 90.000 / 4 pcs   ·   Rp 175.000 / 8 pcs',
+            image: 'ImgShogun/crunchyunagi.webp'
+        },
+
+        {
+            name: 'Tuna Truffle',
+            description: 'Tuna sushi roll complemented by a fragrant truffle finish.',
+            priceDisplay: 'Rp 80.000 / 4 pcs   ·   Rp 150.000 / 8 pcs',
+            image: 'ImgShogun/tunatruffle.webp'
+        }
+
+    ],
+
+
+    sukiyaki: [
+
+        {
+            name: 'AUS Wagyu',
+            description: 'Australian Wagyu prepared sukiyaki-style with a classic sweet-savoury broth.',
+            price: 275000,
+            image: 'ImgShogun/sukiyaki.webp'
+        }
+
+    ],
+
+
+    drinks: [
+
+        {
+            name: 'Cold Ocha (Free Refill)',
+            priceDisplay: 'Rp 20.000'
+        },
+
+        {
+            name: 'Hot Ocha (Free Refill)',
+            priceDisplay: 'Rp 20.000'
+        },
+
+        {
+            name: 'Iced Lychee Tea',
+            priceDisplay: 'Rp 40.000'
+        },
+
+        {
+            name: 'Yuzu Tea',
+            priceDisplay: 'Rp 40.000'
+        },
+
+        {
+            name: 'Mineral Water',
+            priceDisplay: 'Rp 15.000'
+        }
+
+    ],
+
+
+    clements: [
+
+        {
+            name: 'Classic Ice Cream Flavours',
+            priceDisplay: 'Rp 35.000'
+        },
+
+        {
+            name: 'Premium Ice Cream Flavours',
+            priceDisplay: 'Rp 45.000'
+        }
+
+    ],
+
+
+    mochi: [
+
+        {
+            name: 'Mochi Ice Cream',
+            priceDisplay: 'Rp 45.000'
+        }
+
+    ]
+
+};
+
+
+/* =========================================
+   3. PRICE FORMATTER
+========================================= */
+
+const money = n =>
+    'Rp ' + Number(n).toLocaleString('id-ID');
+
+
+/* =========================================
+   4. RENDER THE ENTIRE MENU
+========================================= */
+
+function renderMenu() {
+
+    const nav = document.getElementById('categoryNav');
+    const sections = document.getElementById('menuSections');
+
+    nav.innerHTML = '';
+    sections.innerHTML = '';
+
+    let lastGroup = '';
+
+    categories.forEach(category => {
+
+        /* SIDEBAR GROUP LABEL */
+
+        if (category.group && category.group !== lastGroup) {
+
+            lastGroup = category.group;
+
+            const groupLabel = document.createElement('div');
+
+            groupLabel.className = 'nav-group';
+            groupLabel.textContent = category.group;
+
+            nav.appendChild(groupLabel);
+
+        }
+
+
+        /* SIDEBAR BUTTON */
+
+        const navButton = document.createElement('button');
+
+        navButton.textContent = category.name;
+        navButton.dataset.target = category.id;
+
+        navButton.addEventListener('click', () => {
+
+            document.getElementById(category.id).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+
+        });
+
+        nav.appendChild(navButton);
+
+
+        /* CATEGORY SECTION */
+
+        const section = document.createElement('section');
+
+        section.className = 'menu-category-section';
+        section.id = category.id;
+
+
+        /* CATEGORY HEADING */
+
+        const heading = document.createElement('div');
+
+        heading.className = 'menu-category-heading';
+
+        const kicker = document.createElement('div');
+        kicker.className = 'section-kicker';
+        kicker.textContent = category.group || 'OUR MENU';
+
+        const title = document.createElement('h2');
+        title.textContent = category.name;
+
+        const japanese = document.createElement('div');
+        japanese.className = 'japanese-title';
+        japanese.textContent = category.japanese;
+
+        const description = document.createElement('p');
+        description.textContent = category.description;
+
+        heading.append(kicker, title, japanese, description);
+
+        section.appendChild(heading);
+
+
+        /* MENU ITEMS */
+
+        const items = menuItems[category.id] || [];
+
+        if (['drinks', 'clements', 'mochi'].includes(category.id)) {
+
+            const list = document.createElement('div');
+
+            list.className = 'simple-list';
+
+            items.forEach(item => {
+
+                const row = document.createElement('div');
+                row.className = 'simple-item';
+
+                const name = document.createElement('span');
+                name.className = 'simple-item-name';
+                name.textContent = item.name;
+
+                const price = document.createElement('span');
+                price.className = 'simple-item-price';
+
+                price.textContent =
+                    item.priceDisplay ||
+                    (item.price != null ? money(item.price) : '');
+
+                row.append(name, price);
+
+                list.appendChild(row);
+
+            });
+
+            section.appendChild(list);
+
+        } else {
+
+            const grid = document.createElement('div');
+
+            grid.className = 'menu-grid';
+
+            if (!items.length) {
+
+                const empty = document.createElement('div');
+
+                empty.className = 'empty';
+
+                const emptyTitle = document.createElement('strong');
+                emptyTitle.textContent = category.name;
+
+                empty.append(
+                    emptyTitle,
+                    document.createTextNode(
+                        'Menu items, photographs, descriptions and prices will appear here once the restaurant menu is added.'
+                    )
+                );
+
+                grid.appendChild(empty);
+
+            }
+
+
+            items.forEach(item => {
+
+                const card = document.createElement('article');
+                card.className = 'dish';
+
+
+                /* DISH IMAGE */
+
+                const photo = document.createElement('div');
+
+                photo.className =
+                    category.id === 'sukiyaki'
+                        ? 'dish-photo sukiyaki-photo'
+                        : 'dish-photo';
+
+
+                if (item.image) {
+
+                    const img = document.createElement('img');
+
+                    img.src = item.image;
+                    img.alt = item.name;
+                    img.loading = 'lazy';
+
+                    photo.appendChild(img);
+
+                } else {
+
+                    const placeholder = document.createElement('div');
+
+                    placeholder.className = 'dish-photo-placeholder';
+
+                    const mark = document.createElement('span');
+                    mark.className = 'placeholder-mark';
+                    mark.textContent = '＋';
+
+                    const label = document.createElement('span');
+                    label.textContent = 'ADD DISH PHOTO';
+
+                    const filename = document.createElement('small');
+
+                    filename.textContent =
+                        item.name
+                            .toLowerCase()
+                            .replace(/[^a-z0-9]+/g, '-')
+                            .replace(/^-|-$/g, '') + '.jpg';
+
+                    placeholder.append(mark, label, filename);
+
+                    photo.appendChild(placeholder);
+
+                }
+
+
+                /* DISH INFORMATION */
+
+                const info = document.createElement('div');
+                info.className = 'dish-info';
+
+                const dishTitle = document.createElement('h3');
+                dishTitle.textContent = item.name;
+
+                const dishDescription = document.createElement('p');
+                dishDescription.textContent = item.description || '';
+
+                const bottom = document.createElement('div');
+                bottom.className = 'dish-bottom';
+
+                const price = document.createElement('span');
+                price.className = 'price';
+
+                price.textContent =
+                    item.priceDisplay ||
+                    (item.price != null ? money(item.price) : '');
+
+                info.append(dishTitle, dishDescription);
+
+                if (price.textContent) {
+
+                    bottom.appendChild(price);
+                    info.appendChild(bottom);
+
+                }
+
+                card.append(photo, info);
+
+                grid.appendChild(card);
+
+            });
+
+            section.appendChild(grid);
+
+        }
+
+        sections.appendChild(section);
+
+    });
+
+
+    /* =========================================
+       ACTIVE CATEGORY HIGHLIGHTING
+    ========================================= */
+
+    const navButtons = nav.querySelectorAll('button[data-target]');
+
+    const observer = new IntersectionObserver(entries => {
+
+        const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) =>
+                b.intersectionRatio - a.intersectionRatio
+            );
+
+        if (!visible.length) return;
+
+        const activeId = visible[0].target.id;
+
+        navButtons.forEach(button => {
+
+            const isActive = button.dataset.target === activeId;
+
+            button.classList.toggle('active', isActive);
+
+            if (isActive) {
+
+                button.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'center'
+                });
+
+            }
+
+        });
+
+    }, {
+
+        rootMargin: '-20% 0px -65% 0px',
+        threshold: [0, 0.1, 0.25, 0.5]
+
+    });
+
+
+    document.querySelectorAll('.menu-category-section').forEach(section => {
+
+        observer.observe(section);
+
+    });
+
+}
+
+
+/* =========================================
+   5. HEADER NAVIGATION
+========================================= */
+
+function showHome() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+
+function scrollToMenu() {
+
+    document.getElementById('categories').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+
+}
+
+
+/* =========================================
+   6. INITIALISE WEBSITE
+========================================= */
+
+renderMenu();
+
+</script>
+
+</body>
+</html>
