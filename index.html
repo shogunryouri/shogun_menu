@@ -12,6 +12,14 @@
 
 <style>
 
+
+/* =========================================
+   SHOGUN RYOURI — MODERN JAPANESE THEME
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap');
+
+
 /* =========================================
    1. THEME & GLOBAL STYLES
 ========================================= */
@@ -34,14 +42,17 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 110px;
 }
 
 body {
     margin: 0;
     background: var(--bg);
     color: var(--cream);
-    font-family: "Avenir Next", Avenir, Georgia, serif;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 button {
@@ -81,9 +92,9 @@ header {
     display: flex;
     align-items: center;
     gap: 13px;
-    font-weight: 700;
-    letter-spacing: .19em;
-    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    font-size: 14px;
 }
 
 .brand-logo {
@@ -94,8 +105,8 @@ header {
 
 .brand small {
     display: block;
-    font: 9px/1.7 Arial, sans-serif;
-    letter-spacing: .28em;
+    font: 600 10px/1.7 'DM Sans', sans-serif;
+    letter-spacing: .24em;
     color: var(--gold);
     margin-top: 3px;
 }
@@ -111,8 +122,8 @@ header {
     background: transparent;
     color: var(--cream);
     padding: 11px 14px;
-    font: 10px Arial, sans-serif;
-    letter-spacing: .16em;
+    font: 600 12px 'DM Sans', sans-serif;
+    letter-spacing: .12em;
     text-transform: uppercase;
 }
 
@@ -151,24 +162,25 @@ header {
 }
 
 .eyebrow {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .32em;
+    font: 700 11px 'DM Sans', sans-serif;
+    letter-spacing: .25em;
     text-transform: uppercase;
     color: var(--gold);
 }
 
 .hero h1 {
-    font-size: clamp(42px, 6vw, 76px);
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(44px, 6vw, 78px);
     line-height: 1.03;
-    font-weight: 400;
-    letter-spacing: .02em;
+    font-weight: 700;
+    letter-spacing: -.035em;
     margin: 22px 0 16px;
 }
 
 .hero p {
     max-width: 390px;
     color: var(--muted);
-    font: 14px/1.9 Arial, sans-serif;
+    font: 15px/1.9 'DM Sans', sans-serif;
     margin: 0 0 30px;
 }
 
@@ -176,9 +188,9 @@ header {
     background: transparent;
     color: var(--gold2);
     border: 1px solid var(--gold);
-    padding: 15px 23px;
-    font: 10px Arial, sans-serif;
-    letter-spacing: .2em;
+    padding: 16px 24px;
+    font: 700 11px 'DM Sans', sans-serif;
+    letter-spacing: .16em;
     text-transform: uppercase;
     transition: .2s;
 }
@@ -217,24 +229,25 @@ header {
 }
 
 .section-head h2 {
-    font-size: 32px;
-    font-weight: 400;
-    letter-spacing: .05em;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -.025em;
     margin: 0;
 }
 
 .section-head p {
     color: var(--muted);
-    font: 12px Arial, sans-serif;
-    margin: 8px 0 0;
+    font: 14px 'DM Sans', sans-serif;
+    margin: 9px 0 0;
 }
 
 .section-kicker {
-    font: 9px Arial, sans-serif;
-    letter-spacing: .3em;
+    font: 700 11px 'DM Sans', sans-serif;
+    letter-spacing: .22em;
     color: var(--gold);
     text-transform: uppercase;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
 }
 
 
@@ -248,7 +261,7 @@ header {
 
 .menu-layout {
     display: grid;
-    grid-template-columns: 205px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 35px;
     align-items: start;
 }
@@ -263,7 +276,7 @@ header {
     top: 95px;
     border: 1px solid var(--line);
     background: var(--panel);
-    padding: 17px 12px;
+    padding: 18px 12px;
     max-height: calc(100vh - 115px);
     overflow-y: auto;
     scrollbar-width: thin;
@@ -272,11 +285,11 @@ header {
 
 .sidebar-heading {
     color: var(--gold);
-    font: 9px Arial, sans-serif;
-    letter-spacing: .2em;
-    padding: 4px 10px 15px;
+    font: 700 11px 'DM Sans', sans-serif;
+    letter-spacing: .16em;
+    padding: 4px 10px 17px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 9px;
+    margin-bottom: 10px;
 }
 
 .category-nav {
@@ -293,8 +306,8 @@ header {
     border-left: 2px solid transparent;
     background: transparent;
     color: var(--muted);
-    padding: 11px 10px;
-    font: 11px Arial, sans-serif;
+    padding: 13px 10px;
+    font: 500 13px 'DM Sans', sans-serif;
     transition: .2s;
 }
 
@@ -307,14 +320,15 @@ header {
     color: var(--gold2);
     border-left-color: var(--gold);
     background: #c8a96b12;
+    font-weight: 700;
 }
 
 .category-nav .nav-group {
     color: var(--gold);
-    font: 8px Arial, sans-serif;
-    letter-spacing: .18em;
+    font: 700 10px 'DM Sans', sans-serif;
+    letter-spacing: .14em;
     text-transform: uppercase;
-    padding: 15px 10px 5px;
+    padding: 17px 10px 7px;
 }
 
 
@@ -330,36 +344,42 @@ header {
     padding: 0 0 45px;
     margin-bottom: 38px;
     border-bottom: 1px solid var(--line);
-    scroll-margin-top: 105px;
+    scroll-margin-top: 110px;
 }
 
 .menu-category-heading {
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
 .menu-category-heading .section-kicker {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
 }
 
 .menu-category-heading h2 {
     margin: 0;
-    font-size: 29px;
-    font-weight: 400;
-    letter-spacing: .04em;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -.025em;
 }
 
 .menu-category-heading .japanese-title {
     color: var(--gold);
-    font-size: 16px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 19px;
+    font-weight: 600;
     letter-spacing: .13em;
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
 .menu-category-heading p {
     color: var(--muted);
-    font: 12px/1.8 Arial, sans-serif;
+    font: 14px/1.8 'DM Sans', sans-serif;
     max-width: 650px;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 
@@ -429,7 +449,7 @@ header {
     text-align: center;
     color: var(--gold2);
     background: linear-gradient(145deg, #383024, #1c1a16);
-    font: 10px/1.5 Arial, sans-serif;
+    font: 600 11px/1.5 'DM Sans', sans-serif;
     letter-spacing: .13em;
 }
 
@@ -440,7 +460,7 @@ header {
 
 .dish-photo-placeholder small {
     color: var(--muted);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: .04em;
 }
 
@@ -454,15 +474,18 @@ header {
 }
 
 .dish-info h3 {
-    margin: 0 0 8px;
+    margin: 0 0 9px;
+    font-family: 'DM Sans', sans-serif;
     font-size: 18px;
-    font-weight: 400;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.35;
 }
 
 .dish-info p {
     margin: 0;
     color: var(--muted);
-    font: 12px/1.7 Arial, sans-serif;
+    font: 13px/1.8 'DM Sans', sans-serif;
     min-height: 40px;
 }
 
@@ -471,12 +494,13 @@ header {
     justify-content: space-between;
     align-items: center;
     margin-top: 16px;
-    font: 12px Arial, sans-serif;
+    font: 600 13px 'DM Sans', sans-serif;
 }
 
 .price {
     color: var(--gold2);
-    letter-spacing: .05em;
+    letter-spacing: .03em;
+    font-weight: 700;
 }
 
 
@@ -496,20 +520,22 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 18px 4px;
+    padding: 20px 4px;
     border-bottom: 1px solid var(--line);
-    font: 14px Arial, sans-serif;
+    font: 500 15px 'DM Sans', sans-serif;
 }
 
 .simple-item-name {
     color: var(--cream);
+    font-weight: 600;
 }
 
 .simple-item-price {
     color: var(--gold2);
     white-space: nowrap;
-    font-size: 13px;
-    letter-spacing: .04em;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .02em;
 }
 
 
@@ -523,14 +549,14 @@ header {
     text-align: center;
     color: var(--muted);
     background: var(--panel);
-    font: 12px/1.8 Arial, sans-serif;
+    font: 13px/1.8 'DM Sans', sans-serif;
     grid-column: 1 / -1;
 }
 
 .empty strong {
     display: block;
     color: var(--gold2);
-    font: 20px Georgia, serif;
+    font: 700 22px 'DM Sans', sans-serif;
     margin-bottom: 8px;
 }
 
@@ -547,16 +573,18 @@ footer {
 }
 
 footer strong {
-    font-size: 12px;
-    letter-spacing: .22em;
-    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: .2em;
+    font-weight: 700;
 }
 
 footer p {
-    margin: 9px;
+    margin: 10px;
     color: var(--muted);
-    font: 10px Arial, sans-serif;
-    letter-spacing: .06em;
+    font: 12px 'DM Sans', sans-serif;
+    letter-spacing: .03em;
+    line-height: 1.7;
 }
 
 
@@ -567,11 +595,16 @@ footer p {
 @media (max-width: 900px) {
 
     .menu-layout {
-        grid-template-columns: 175px minmax(0, 1fr);
+        grid-template-columns: 185px minmax(0, 1fr);
         gap: 20px;
     }
 
+    .category-nav button {
+        font-size: 12px;
+    }
+
 }
+
 
 
 /* =========================================
@@ -588,12 +621,22 @@ footer p {
         height: 66px;
     }
 
+    .brand {
+        font-size: 13px;
+    }
+
+    .brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
     .navlinks {
         display: none;
     }
 
     .mobile-menu {
         display: block;
+        font-size: 11px;
     }
 
     .hero {
@@ -608,8 +651,20 @@ footer p {
         padding: 38px 27px 32px;
     }
 
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
     .hero-art {
         min-height: 250px;
+    }
+
+    .section-head h2 {
+        font-size: 31px;
     }
 
     .menu-layout {
@@ -659,8 +714,9 @@ footer p {
         white-space: nowrap;
         border-left: 0;
         border-bottom: 2px solid transparent;
-        padding: 10px 12px;
-        font-size: 10px;
+        padding: 13px 14px;
+        font-size: 12px;
+        font-weight: 600;
     }
 
     .category-nav button.active {
@@ -682,13 +738,29 @@ footer p {
         margin-bottom: 30px;
     }
 
-    .menu-category-heading h2 {
-        font-size: 26px;
+    .menu-category-heading {
+        margin-bottom: 20px;
     }
 
+    .menu-category-heading h2 {
+        font-size: 29px;
+        font-weight: 700;
+    }
+
+    .menu-category-heading .japanese-title {
+        font-size: 18px;
+    }
+
+    .menu-category-heading p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* ONE DISH PER ROW ON ALL PHONES */
+
     .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
+        grid-template-columns: 1fr !important;
+        width: 100%;
     }
 
     .dish-info {
@@ -696,17 +768,36 @@ footer p {
     }
 
     .dish-info h3 {
-        font-size: 15px;
+        font-size: 16px;
+        font-weight: 700;
     }
 
     .dish-info p {
-        font-size: 11px;
+        font-size: 12px;
+        line-height: 1.7;
     }
 
     .dish-bottom {
-        font-size: 11px;
+        font-size: 12px;
+        font-weight: 600;
     }
 
+    .price {
+        font-size: 12px;
+    }
+
+    .simple-item {
+        font-size: 14px;
+        padding: 18px 4px;
+    }
+
+    .simple-item-price {
+        font-size: 13px;
+    }
+
+    footer p {
+        font-size: 11px;
+    }
 }
 
 
@@ -717,11 +808,22 @@ footer p {
 @media (max-width: 390px) {
 
     .menu-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
+    }
+
+    .dish-info h3 {
+        font-size: 17px;
+    }
+
+    .dish-info p {
+        font-size: 13px;
+    }
+
+    .menu-category-heading h2 {
+        font-size: 27px;
     }
 
 }
-
 
 /* =========================================
    16. ACCESSIBILITY
@@ -740,207 +842,6 @@ footer p {
 
     .dish-photo:hover img {
         transform: none;
-    }
-
-}
-
-
-/* =========================================
-   17. TYPOGRAPHY ENHANCEMENTS
-========================================= */
-
-/* Main headings */
-
-.hero h1 {
-    font-family: Georgia, serif;
-    font-weight: 700;
-}
-
-.section-head h2 {
-    font-family: Georgia, serif;
-    font-size: 36px;
-    font-weight: 700;
-}
-
-.menu-category-heading h2 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    font-weight: 700;
-}
-
-.menu-category-heading .japanese-title {
-    font-size: 18px;
-    font-weight: 600;
-}
-
-/* Dish titles */
-
-.dish-info h3 {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-/* Descriptions */
-
-.hero p {
-    font-size: 15px;
-}
-
-.section-head p {
-    font-size: 14px;
-}
-
-.menu-category-heading p {
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.dish-info p {
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* Prices */
-
-.price {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.simple-item {
-    font-size: 16px;
-}
-
-.simple-item-price {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-/* Navigation */
-
-.navlinks button {
-    font-size: 12px;
-}
-
-.category-nav button {
-    font-size: 13px;
-}
-
-
-/* =========================================
-   18. CONSISTENT MOBILE LAYOUT
-========================================= */
-
-@media (max-width: 760px) {
-
-    /* ONE DISH PER ROW ON ALL PHONES */
-
-    .menu-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    /* Category headings */
-
-    .section-head h2 {
-        font-size: 34px;
-    }
-
-    .menu-category-heading h2 {
-        font-size: 30px;
-    }
-
-    .menu-category-heading .japanese-title {
-        font-size: 17px;
-    }
-
-    /* Dish titles */
-
-    .dish-info {
-        padding: 17px;
-    }
-
-    .dish-info h3 {
-        font-size: 21px;
-        margin-bottom: 9px;
-    }
-
-    /* Dish descriptions */
-
-    .dish-info p {
-        font-size: 14px;
-        line-height: 1.8;
-        min-height: auto;
-    }
-
-    /* Prices */
-
-    .dish-bottom {
-        font-size: 14px;
-        margin-top: 14px;
-    }
-
-    .price {
-        font-size: 15px;
-    }
-
-    /* Category navigation */
-
-    .category-nav button {
-        font-size: 12px;
-        padding: 12px 14px;
-    }
-
-    /* Category descriptions */
-
-    .menu-category-heading p {
-        font-size: 14px;
-        line-height: 1.9;
-    }
-
-    /* Simple menu lists */
-
-    .simple-item {
-        font-size: 15px;
-        padding: 20px 4px;
-    }
-
-    .simple-item-price {
-        font-size: 14px;
-    }
-
-    /* Hero */
-
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .hero p {
-        font-size: 14px;
-        line-height: 1.9;
-    }
-
-    .cta {
-        font-size: 11px;
-    }
-
-}
-
-
-/* =========================================
-   19. SMALL SCREEN ADJUSTMENTS
-========================================= */
-
-@media (max-width: 390px) {
-
-    .dish-info h3 {
-        font-size: 19px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
     }
 
 }
